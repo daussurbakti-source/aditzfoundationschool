@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Aditz Foundation School</title>
+  <meta name="description" content="Sekolah online gratis untuk anak-anak yang ingin mempelajari perkembangan AI." />
+
+  <style>
+    :root{
+      --bg:#071225;
+      --bg2:#0a1a35;
+      --card:rgba(255,255,255,.06);
+      --card2:rgba(255,255,255,.08);
+      --line:rgba(130,170,255,.18);
+      --text:#e9f1ff;
+      --muted:rgba(233,241,255,.72);
+      --blue:#6aa8ff;
+      --blue2:#3f7cff;
+      --blue3:#9fd0ff;
+      --shadow: 0 12px 36px rgba(0,0,0,.35);
+      --radius: 18px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+      background:
+        radial-gradient(900px 500px at 10% 10%, rgba(106,168,255,.22), transparent 55%),
+        radial-gradient(900px 500px at 90% 10%, rgba(63,124,255,.18), transparent 55%),
+        linear-gradient(180deg, var(--bg), var(--bg2));
+      color:var(--text);
+    }
+    a{color:inherit;text-decoration:none}
+    .container{max-width:1040px;margin:0 auto;padding:18px}
+    header{
+      position:sticky; top:0; z-index:20;
+      background:rgba(7,18,37,.68);
+      backdrop-filter: blur(10px);
+      border-bottom:1px solid var(--line);
+    }
+    nav{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.2px}
+    .logo{
+      width:38px;height:38px;border-radius:14px;
+      background:linear-gradient(135deg,var(--blue),var(--blue2));
+      box-shadow: 0 10px 26px rgba(63,124,255,.25);
+      position:relative; overflow:hidden;
+    }
+    .logo:after{
+      content:"";
+      position:absolute; inset:-30%;
+      background:radial-gradient(circle at 30% 30%, rgba(255,255,255,.55), transparent 40%);
+      transform:rotate(18deg);
+    }
+    .menu{display:flex;gap:10px;flex-wrap:wrap}
+    .menu a{
+      padding:9px 10px;border-radius:12px;color:var(--muted);
+      border:1px solid transparent;
+    }
+    .menu a:hover{
+      color:var(--text);
+      border-color:rgba(106,168,255,.28);
+      background:rgba(106,168,255,.10);
+    }
+
+    .hero{padding:44px 0 18px}
+    .hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:16px}
+    @media (max-width:880px){.hero-grid{grid-template-columns:1fr}}
+    .pill{
+      display:inline-flex;align-items:center;gap:8px;
+      padding:8px 12px;border-radius:999px;
+      border:1px solid rgba(106,168,255,.28);
+      background:rgba(255,255,255,.04);
+      color:var(--muted);
+    }
+    h1{margin:14px 0 10px;font-size:40px;line-height:1.12}
+    .lead{color:var(--muted);line-height:1.7;max-width:62ch;font-size:16px}
+    .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;gap:10px;
+      padding:12px 14px;border-radius:14px;
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.04);
+      transition:.15s transform ease, .15s background ease, .15s border ease;
+    }
+    .btn:hover{transform:translateY(-1px);border-color:rgba(106,168,255,.35)}
+    .btn.primary{
+      border:0;
+      color:#061024;
+      font-weight:800;
+      background:linear-gradient(135deg,var(--blue3),var(--blue2));
+      box-shadow: 0 14px 34px rgba(63,124,255,.22);
+    }
+    .btn.primary:hover{transform:translateY(-1px) scale(1.01)}
+    .card{
+      background:var(--card);
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      padding:16px;
+      box-shadow: var(--shadow);
+    }
+    .card.soft{background:rgba(255,255,255,.04);box-shadow:none}
+    .section{padding:22px 0}
+    .section h2{margin:0 0 10px;font-size:26px}
+    .section p{margin:0;color:var(--muted);line-height:1.75}
+
+    .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
+    @media (max-width:900px){.grid3{grid-template-columns:1fr}}
+    .grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:12px}
+    @media (max-width:900px){.grid2{grid-template-columns:1fr}}
+
+    .k{font-weight:900}
+    .small{font-size:13px;color:var(--muted);line-height:1.6}
+    .tag{
+      display:inline-flex;gap:8px;align-items:center;
+      padding:6px 10px;border-radius:999px;
+      border:1px solid rgba(106,168,255,.25);
+      background:rgba(106,168,255,.10);
+      color:var(--muted);
+      font-size:13px;
+    }
+
+    .list{display:grid;gap:10px;margin-top:12px}
+    .item{display:flex;gap:12px;align-items:flex-start}
+    .dot{
+      width:10px;height:10px;border-radius:50%;margin-top:7px;
+      background:linear-gradient(135deg,var(--blue3),var(--blue2));
+      box-shadow:0 10px 18px rgba(63,124,255,.18);
+      flex:0 0 auto;
+    }
+
+    .timeline{display:grid;gap:10px;margin-top:12px}
+    .step{
+      display:grid;grid-template-columns:70px 1fr;gap:12px;
+      padding:12px;border-radius:16px;border:1px solid var(--line);
+      background:rgba(255,255,255,.04);
+    }
+    .badge{
+      width:64px;height:64px;border-radius:18px;
+      display:flex;align-items:center;justify-content:center;
+      background:linear-gradient(135deg,rgba(159,208,255,.22),rgba(63,124,255,.22));
+      border:1px solid rgba(106,168,255,.28);
+      font-weight:900;color:var(--text);
+    }
+
+    .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
+    @media (max-width:900px){.gallery{grid-template-columns:1fr}}
+    .ph{
+      height:120px;border-radius:16px;
+      border:1px dashed rgba(106,168,255,.28);
+      background:rgba(255,255,255,.03);
+      display:flex;align-items:center;justify-content:center;
+      color:rgba(233,241,255,.55);
+      font-size:13px;
+    }
+
+    footer{
+      margin-top:14px;
+      padding:26px 0;
+      border-top:1px solid var(--line);
+      color:var(--muted);
+    }
+
+    .notice{
+      border:1px solid rgba(106,168,255,.22);
+      background:rgba(106,168,255,.08);
+      border-radius:16px;
+      padding:12px;
+      color:var(--muted);
+      line-height:1.6;
+    }
+
+    code{
+      background:rgba(106,168,255,.12);
+      border:1px solid rgba(106,168,255,.22);
+      padding:2px 6px;border-radius:10px;
+    }
+  </style>
+</head>
+
+<body>
+<header>
+  <div class="container">
+    <nav>
+      <div class="brand">
+        <span class="logo" aria-hidden="true"></span>
+        <span>Aditz Foundation School</span>
+      </div>
+      <div class="menu">
+        <a href="#beranda">Beranda</a>
+        <a href="#tentang">Tentang</a>
+        <a href="#program">Program</a>
+        <a href="#alur">Alur Belajar</a>
+        <a href="#gabung">Cara Gabung</a>
+        <a href="#support">Support</a>
+        <a href="#faq">FAQ</a>
+        <a href="#kontak">Kontak</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main class="container" id="beranda">
+  <section class="hero">
+    <div class="hero-grid">
+      <div>
+        <div class="pill">🎓 <b>Gratis</b> • Online • Fokus AI untuk anak-anak</div>
+        <h1>Belajar AI dengan aman, menyenangkan, dan bertahap.</h1>
+        <p class="lead">
+          <b>Aditz Foundation School</b> adalah institusi pendidikan berbasis online yang menyediakan pembelajaran
+          AI <b>gratis</b> untuk anak-anak dan remaja—mulai dari dasar, praktik, sampai proyek mini.
+        </p>
+
+        <div class="cta">
+          <!-- GANTI LINK INI -->
+          <a class="btn primary" href="https://forms.gle/ISI_LINK_FORMMU" target="_blank" rel="noreferrer">
+            Daftar Gratis
+          </a>
+          <a class="btn" href="#program">Lihat Program</a>
+          <!-- GANTI LINK INI -->
+          <a class="btn" href="https://t.me/ISI_LINK_GRUPMU" target="_blank" rel="noreferrer">
+            Grup Info
+          </a>
+        </div>
+
+        <div class="section" style="padding:18px 0 0">
+          <div class="grid3">
+            <div class="card soft">
+              <div class="k">100% Online</div>
+              <div class="small">Belajar dari rumah, kapan pun.</div>
+            </div>
+            <div class="card soft">
+              <div class="k">Materi Bertahap</div>
+              <div class="small">Dari konsep sampai praktik.</div>
+            </div>
+            <div class="card soft">
+              <div class="k">Ramah Anak</div>
+              <div class="small">Etika, privasi, & penggunaan aman.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="card">
+        <div class="tag">✨ Profil Singkat</div>
+        <h2 style="margin:10px 0 8px">Tentang kami</h2>
+        <p class="small" style="margin:0">
+          Kami membantu anak-anak mengenal AI dengan cara yang mudah dipahami, tidak menakutkan,
+          dan tetap bertanggung jawab. Fokus kami: <b>literasi AI</b>, <b>berpikir kritis</b>, dan <b>proyek mini</b>.
+        </p>
+        <div style="height:10px"></div>
+
+        <div class="list">
+          <div class="item"><span class="dot"></span><div><b>Target:</b> Anak-anak & remaja (pemula).</div></div>
+          <div class="item"><span class="dot"></span><div><b>Format:</b> Materi ringkas + latihan + proyek.</div></div>
+          <div class="item"><span class="dot"></span><div><b>Biaya:</b> 100% gratis (donasi opsional).</div></div>
+        </div>
+
+        <div style="height:12px"></div>
+        <div class="notice">
+          <b>Catatan Aman:</b> Kami tidak mengajarkan penyalahgunaan teknologi, pelanggaran privasi, atau hal berbahaya.
+          Materi dibuat ramah untuk anak-anak.
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section" id="tentang">
+    <h2>Tentang Sekolah</h2>
+    <div class="grid2">
+      <div class="card">
+        <div class="tag">🎯 Visi</div>
+        <h3 style="margin:10px 0 6px">Akses belajar AI untuk semua</h3>
+        <p class="small">
+          Kami ingin anak-anak bisa memahami perkembangan AI secara bertahap dan aman, tanpa harus mahal.
+        </p>
+      </div>
+      <div class="card">
+        <div class="tag">🧭 Misi</div>
+        <div class="list" style="margin-top:10px">
+          <div class="item"><span class="dot"></span><div>Mengajar AI dasar dengan bahasa yang mudah.</div></div>
+          <div class="item"><span class="dot"></span><div>Melatih etika, privasi, dan berpikir kritis.</div></div>
+          <div class="item"><span class="dot"></span><div>Membimbing proyek mini agar punya portofolio sederhana.</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="program">
+    <h2>Program Belajar</h2>
+    <p>Program dibuat ringkas, fokus, dan cocok untuk pemula.</p>
+    <div class="grid3">
+      <div class="card">
+        <div class="tag">Level 1</div>
+        <h3 style="margin:10px 0 6px">AI Dasar</h3>
+        <p class="small">
+          Apa itu AI, contoh sehari-hari, cara bertanya (prompt) yang aman, dan etika dasar.
+        </p>
+      </div>
+      <div class="card">
+        <div class="tag">Level 2</div>
+        <h3 style="margin:10px 0 6px">AI Praktik</h3>
+        <p class="small">
+          Menggunakan AI untuk belajar, membuat rangkuman, ide kreatif, dan latihan berpikir kritis.
+        </p>
+      </div>
+      <div class="card">
+        <div class="tag">Level 3</div>
+        <h3 style="margin:10px 0 6px">Proyek Mini</h3>
+        <p class="small">
+          Membuat proyek sederhana (mis. rencana belajar, ringkasan buku, ide presentasi) dengan bimbingan.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="alur">
+    <h2>Alur Belajar</h2>
+    <p>Contoh alur yang mudah diikuti (bisa kamu ubah sesuai kebutuhan).</p>
+
+    <div class="timeline">
+      <div class="step">
+        <div class="badge">1</div>
+        <div>
+          <div class="k">Pengenalan & Etika</div>
+          <div class="small">Kenalan AI, aturan aman, privasi, dan cara bertanya yang baik.</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="badge">2</div>
+        <div>
+          <div class="k">Latihan Terarah</div>
+          <div class="small">Latihan prompt sederhana + evaluasi jawaban AI (benar/salah/kurang).</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="badge">3</div>
+        <div>
+          <div class="k">Proyek Mini</div>
+          <div class="small">Bikin proyek kecil, dokumentasikan hasil, dan presentasi singkat.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="gabung">
+    <h2>Cara Gabung</h2>
+    <div class="card">
+      <div class="list" style="margin-top:0">
+        <div class="item"><span class="dot"></span><div>Isi formulir pendaftaran: <code>Daftar Gratis</code>.</div></div>
+        <div class="item"><span class="dot"></span><div>Tunggu informasi jadwal & kelas melalui kanal yang kamu pilih.</div></div>
+        <div class="item"><span class="dot"></span><div>Mulai dari Level 1, lanjut bertahap.</div></div>
+      </div>
+      <div class="cta" style="margin-top:14px">
+        <!-- GANTI LINK INI -->
+        <a class="btn primary" href="https://forms.gle/ISI_LINK_FORMMU" target="_blank" rel="noreferrer">Daftar Gratis</a>
+        <!-- GANTI LINK INI -->
+        <a class="btn" href="https://t.me/ISI_LINK_GRUPMU" target="_blank" rel="noreferrer">Grup Info</a>
+      </div>
+      <div class="small" style="margin-top:10px">
+        *Kamu bisa pakai Google Form untuk mulai, nanti kalau sudah berkembang baru buat sistem pendaftaran sendiri.
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="support">
+    <h2>Support (Opsional)</h2>
+    <p>Jika kamu ingin membuka dukungan untuk operasional (server, materi, dll).</p>
+    <div class="grid2">
+      <div class="card">
+        <div class="tag">🤝 Donasi</div>
+        <h3 style="margin:10px 0 6px">Dukung operasional</h3>
+        <p class="small">
+          Donasi bersifat sukarela. Jika kamu ingin menambahkan tombol donasi, kamu bisa pakai platform donasi lokal.
+          (Nanti tinggal taruh link-nya di sini.)
+        </p>
+        <!-- GANTI LINK INI (opsional) -->
+        <div class="cta" style="margin-top:12px">
+          <a class="btn" href="#" onclick="alert('Silakan ganti link donasi di bagian Support ya!'); return false;">Link Donasi</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="tag">📚 Kontribusi</div>
+        <h3 style="margin:10px 0 6px">Jadi relawan</h3>
+        <p class="small">
+          Ingin bantu jadi mentor, buat materi, atau bantu administrasi kelas? Hubungi kami di kontak.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="galeri">
+    <h2>Galeri (Placeholder)</h2>
+    <p>Nanti bisa kamu isi foto kegiatan, poster kelas, atau hasil proyek murid.</p>
+    <div class="gallery">
+      <div class="ph">Poster Kelas / Batch #1</div>
+      <div class="ph">Hasil Proyek Mini</div>
+      <div class="ph">Kegiatan Online</div>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <h2>FAQ</h2>
+    <div class="grid2">
+      <div class="card">
+        <b>Apakah benar-benar gratis?</b>
+        <p class="small">Iya, gratis. Donasi hanya opsional untuk mendukung operasional.</p>
+      </div>
+      <div class="card">
+        <b>Butuh laptop?</b>
+        <p class="small">Lebih nyaman dengan laptop, tapi beberapa materi bisa diikuti dari HP.</p>
+      </div>
+      <div class="card">
+        <b>Untuk usia berapa?</b>
+        <p class="small">Fokus anak-anak & remaja. Materi disesuaikan agar aman dan mudah.</p>
+      </div>
+      <div class="card">
+        <b>Belajarnya pakai apa?</b>
+        <p class="small">Materi, latihan, dan proyek mini. Link tools akan dibagikan sesuai kebutuhan.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="kontak">
+    <h2>Kontak</h2>
+    <div class="card">
+      <div class="list" style="margin-top:0">
+        <div class="item"><span class="dot"></span><div>Email: <b>aditzfoundationschool@gmail.com</b> (ganti sesuai email kamu)</div></div>
+        <div class="item"><span class="dot"></span><div>Telegram: <b>@aditzfoundationschool</b> (ganti jika sudah dibuat)</div></div>
+        <div class="item"><span class="dot"></span><div>Form: <b>Daftar Gratis</b> (link di tombol atas)</div></div>
+      </div>
+      <p class="small" style="margin-top:10px">
+        Mohon hindari membagikan data pribadi anak secara publik. Gunakan jalur kontak resmi.
+      </p>
+    </div>
+  </section>
+
+  <footer>
+    <div class="k">© <span id="y"></span> Aditz Foundation School</div>
+    <div class="small">Online • Gratis • Literasi AI untuk anak-anak</div>
+    <div class="small">Terakhir diperbarui: <span id="d"></span></div>
+  </footer>
+</main>
+
+<script>
+  const now = new Date();
+  document.getElementById("y").textContent = now.getFullYear();
+  document.getElementById("d").textContent = now.toLocaleDateString("id-ID", {year:"numeric",month:"long",day:"numeric"});
+</script>
+</body>
+</html>
